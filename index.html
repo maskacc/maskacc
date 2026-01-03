@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live RP Game – Version 6</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px}
+h1,h2,h3{color:#22c55e}
+section{margin-bottom:30px}
+pre{background:#1e293b;padding:12px;border-radius:8px;overflow-x:auto}
+button{padding:8px 12px;border:none;border-radius:6px;background:#22c55e;color:white;cursor:pointer;margin:4px}
+select,input{padding:8px;border-radius:6px;border:none;width:100%;margin:5px 0}
+.card{background:#1e293b;padding:15px;border-radius:10px;margin:10px 0}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Live RP Game – Version 6</h1>
+<p>Online Roleplay Game – Live Russia Style</p>
+
+<section>
+<h2>🌍 Cities</h2>
+<select onchange="setCity(this.value)">
+<option value="">--Select City--</option>
+<option>Salamanca</option>
+<option>Mogadishu</option>
+<option>Hargeisa</option>
+<option>Kismayo</option>
+<option>Baidoa</option>
+</select>
+<p id="city"></p>
+</section>
+
+<section>
+<h2>📜 General RP Commands</h2>
+<pre>
+/me /do /try /ame /time /date /stats /id /gps /help
+</pre>
+</section>
+
+<section>
+<h2>💬 Chat Commands</h2>
+<pre>
+/b /s /sh /w /pm /f /g /radio
+</pre>
+</section>
+
+<section>
+<h2>🚗 Vehicle Commands</h2>
+<pre>
+/engine /lights /lock /unlock /seatbelt /refuel /repair /park /unpark
+</pre>
+</section>
+
+<section>
+<h2>🏦 Bank Commands</h2>
+<pre>
+/deposit /withdraw /balance /transfer /loan /paycheck
+</pre>
+</section>
+
+<section>
+<h2>🏠 House Commands</h2>
+<pre>
+/buyhouse /sellhouse /rent /unrent /lockhouse /houseinfo
+</pre>
+</section>
+
+<section>
+<h2>👮 Police Commands</h2>
+<pre>
+/cuff /uncuff /arrest /ticket /search /confiscate /backup /radar
+</pre>
+</section>
+
+<section>
+<h2>🚑 EMS Commands</h2>
+<pre>
+/heal /revive /bandage /carry /drop /inject
+</pre>
+</section>
+
+<section>
+<h2>🔫 Crime & Gang Commands</h2>
+<pre>
+/rob /steal /mask /hostage /drug /turf /raid
+</pre>
+</section>
+
+<section>
+<h2>📜 Licenses</h2>
+<pre>
+• Driving License
+• Weapon License
+• Business License
+• Special License
+/admin gives & removes licenses
+</pre>
+</section>
+
+<section>
+<h2>🏢 Factions</h2>
+<pre>
+Police Department
+EMS / Hospital
+Army / Military
+Government
+Taxi Company
+News / Media
+Mechanics
+Business Companies
+Gangs / Mafia
+</pre>
+</section>
+
+<section>
+<h2>📢 Faction Commands</h2>
+<pre>
+/invite /uninvite /setrank /demote /fire /setleader
+/fdeposit /fwithdraw /fstorage /freq /dispatch /announce
+</pre>
+</section>
+
+<section>
+<h2>👑 Admin Levels 1 → 8</h2>
+<pre>
+Level 1: /report /answer /mute
+Level 2: /kick /jail
+Level 3: /ban /goto /gethere
+Level 4: /spawncar /heal
+Level 5: /setjob /giveweapon
+Level 6: /setadmin /resetstats
+Level 7: /givecoins /takecoins
+Level 8: /shutdown /resetserver /console
+</pre>
+</section>
+
+<section>
+<h2>💰 Coins System</h2>
+<div class="card">
+Coins: <span id="coins">0</span><br><br>
+<button onclick="addCoins(100)">+100 Coins</button>
+<button onclick="addCoins(1000)">+1,000 Coins</button>
+<button onclick="addCoins(50000)">+50,000 Coins</button>
+</div>
+
+<h3>🛒 Shop</h3>
+<button onclick="buy('Sports Car',3000)">Sports Car (3000)</button>
+<button onclick="buy('House',10000)">House (10000)</button>
+<button onclick="buy('Skin',500)">Skin (500)</button>
+<button onclick="buy('VIP',2000)">VIP (2000)</button>
+</section>
+
+<section>
+<h2>🎉 Events</h2>
+<pre>
+• Automatic Events
+• Admin Hosted Events
+• Rewards: Money & Coins
+• Racing / PvP / RP Events
+</pre>
+</section>
+
+<script>
+let coins=0;
+function addCoins(a){coins+=a;document.getElementById("coins").innerText=coins;}
+function buy(item,price){
+if(coins>=price){coins-=price;alert(item+" purchased!");}
+else{alert("Not enough coins");}
+document.getElementById("coins").innerText=coins;
+}
+function setCity(c){document.getElementById("city").innerText="Current City: "+c;}
+</script>
+
+</body>
+</html>
